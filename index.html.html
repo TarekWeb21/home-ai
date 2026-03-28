@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Manzili — مصمم المنازل الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg:#0b0f1a;--bg2:#131929;--bg3:#1c2540;--bg4:#232d4a;
+  --gold:#c9a96e;--gold2:#e8cc9a;--gold3:#f5e6c8;
+  --teal:#4ecdc4;--blue:#5b8dee;--rose:#e07d7d;
+  --text:#f0ede6;--text2:#9ba5be;--text3:#6b7694;
+  --border:rgba(201,169,110,0.15);--border2:rgba(201,169,110,0.3);
+  --r:14px;--r2:8px;
+  --shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* NOISE OVERLAY */
+body::before{content:'';position:fixed;inset:0;opacity:.03;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;padding:0 40px;height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(11,15,26,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:18px;color:#0b0f1a;font-weight:700;}
+.logo-text{font-family:'Playfair Display',serif;font-size:20px;color:var(--gold);}
+.logo-text span{font-family:'DM Sans',sans-serif;font-size:12px;color:var(--text3);display:block;font-weight:300;}
+.nav-links{display:flex;align-items:center;gap:6px;}
+.nav-link{padding:7px 14px;border-radius:var(--r2);font-size:14px;color:var(--text2);
+  cursor:pointer;transition:all .2s;border:none;background:transparent;font-family:'DM Sans',sans-serif;}
+.nav-link:hover{color:var(--text);background:var(--bg3);}
+.lang-switcher{display:flex;gap:3px;background:var(--bg3);border-radius:var(--r2);padding:3px;margin:0 8px;}
+.lang-btn{padding:4px 10px;border-radius:6px;font-size:12px;font-weight:500;
+  cursor:pointer;border:none;background:transparent;color:var(--text2);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.lang-btn.active{background:var(--gold);color:#0b0f1a;}
+.btn{padding:9px 20px;border-radius:var(--r2);border:none;cursor:pointer;
+  font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:all .2s;}
+.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2);}
+.btn-ghost:hover{color:var(--gold);border-color:var(--gold);}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0b0f1a;font-weight:700;}
+.btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,169,110,0.35);}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;
+  padding:80px 40px;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-img{position:absolute;right:-60px;top:0;width:55%;height:100%;object-fit:cover;opacity:.25;}
+.hero-img-overlay{position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--bg) 40%,transparent 80%),
+             linear-gradient(180deg,var(--bg) 0%,transparent 20%,transparent 80%,var(--bg) 100%);}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,169,110,0.06) 0%,transparent 70%);
+  top:50%;left:30%;transform:translate(-50%,-50%);}
+.hero-content{position:relative;z-index:1;max-width:620px;}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;
+  border-radius:20px;border:1px solid var(--border2);
+  background:rgba(201,169,110,0.06);margin-bottom:28px;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 8px var(--teal);animation:glow 2s infinite;}
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.4}}
+.hero-badge span{font-size:13px;color:var(--gold);}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,62px);
+  line-height:1.15;margin-bottom:20px;font-weight:700;}
+.hero h1 em{color:var(--gold);font-style:normal;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{font-size:17px;color:var(--text2);line-height:1.8;margin-bottom:36px;font-weight:300;}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:56px;}
+.hero-cta .btn{padding:14px 30px;font-size:15px;}
+.hero-stats{display:flex;gap:36px;}
+.hstat{border-right:1px solid var(--border);padding-right:36px;}
+.hstat:last-child{border:none;padding:0;}
+.hstat-n{font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);}
+.hstat-l{font-size:12px;color:var(--text3);margin-top:2px;}
+
+/* IMAGES STRIP */
+.img-strip{padding:0 0 60px;overflow:hidden;}
+.strip-track{display:flex;gap:16px;animation:scroll-strip 30s linear infinite;}
+@keyframes scroll-strip{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.strip-img{width:280px;height:180px;border-radius:var(--r);object-fit:cover;flex-shrink:0;
+  border:1px solid var(--border);opacity:.7;transition:opacity .3s;}
+.strip-img:hover{opacity:1;}
+.strip-fade-l{position:absolute;left:0;top:0;width:100px;height:100%;
+  background:linear-gradient(90deg,var(--bg),transparent);pointer-events:none;}
+.strip-fade-r{position:absolute;right:0;top:0;width:100px;height:100%;
+  background:linear-gradient(-90deg,var(--bg),transparent);pointer-events:none;}
+
+/* FEATURES */
+.section{padding:90px 40px;position:relative;}
+.section-label{font-size:12px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;
+  margin-bottom:14px;font-weight:500;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(28px,3.5vw,42px);
+  margin-bottom:14px;line-height:1.25;}
+.section-desc{color:var(--text2);font-size:16px;max-width:520px;line-height:1.8;margin-bottom:52px;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+.feat-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);
+  padding:28px;transition:all .3s;position:relative;overflow:hidden;}
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:.3s;}
+.feat-card:hover{border-color:var(--border2);transform:translateY(-4px);box-shadow:var(--shadow);}
+.feat-card:hover::before{opacity:1;}
+.feat-icon{width:48px;height:48px;border-radius:12px;margin-bottom:18px;
+  background:rgba(201,169,110,0.1);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:22px;}
+.feat-title{font-size:16px;font-weight:600;margin-bottom:10px;color:var(--text);}
+.feat-desc{font-size:14px;color:var(--text2);line-height:1.75;}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:900px;margin:0 auto;}
+.price-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);padding:32px;transition:all .3s;}
+.price-card.featured{border-color:var(--gold);background:linear-gradient(160deg,var(--bg3),var(--bg2));
+  transform:scale(1.03);box-shadow:0 0 40px rgba(201,169,110,0.15);}
+.price-badge{display:inline-block;padding:3px 10px;border-radius:20px;
+  background:var(--gold);color:#0b0f1a;font-size:11px;font-weight:700;margin-bottom:16px;}
+.price-name{font-size:18px;font-weight:600;margin-bottom:6px;}
+.price-amount{font-family:'Playfair Display',serif;font-size:40px;color:var(--gold);margin:12px 0;}
+.price-amount span{font-size:15px;color:var(--text3);font-family:'DM Sans',sans-serif;}
+.price-list{list-style:none;margin:20px 0 28px;}
+.price-list li{font-size:14px;color:var(--text2);padding:7px 0;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;}
+.price-list li::before{content:'✓';color:var(--teal);font-weight:700;flex-shrink:0;}
+.price-list li.no::before{content:'✕';color:var(--text3);}
+.price-list li.no{opacity:.5;}
+
+/* APP SECTION */
+.app-section{padding:60px 40px;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.app-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;min-height:600px;}
+
+/* CANVAS */
+.canvas-panel{display:flex;flex-direction:column;gap:12px;}
+.panel-header{font-size:14px;font-weight:500;color:var(--text2);padding-bottom:10px;
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg);
+  border:1px solid var(--border);border-radius:var(--r2);padding:10px 12px;}
+.t-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;
+  border-radius:6px;border:1px solid transparent;background:transparent;
+  color:var(--text2);cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;
+  transition:all .15s;}
+.t-btn:hover{background:var(--bg3);color:var(--text);border-color:var(--border);}
+.t-btn.active{background:rgba(201,169,110,0.12);color:var(--gold);border-color:var(--border2);}
+.t-btn svg{width:14px;height:14px;}
+.t-sep{width:1px;height:24px;background:var(--border);}
+.t-btn.ai-btn{color:var(--gold);border-color:var(--border2);
+  background:rgba(201,169,110,0.06);}
+.t-btn.ai-btn:hover{background:rgba(201,169,110,0.15);}
+.canvas-wrap{flex:1;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;
+  background:var(--bg);position:relative;
+  background-image:radial-gradient(circle,rgba(201,169,110,0.06) 1px,transparent 1px);
+  background-size:24px 24px;}
+#mc{display:block;width:100%;cursor:crosshair;}
+.label-bar{display:none;flex-wrap:wrap;gap:8px;align-items:center;
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--r2);padding:10px 14px;}
+.label-bar label{font-size:12px;color:var(--text3);}
+.label-bar input,.label-bar select{background:var(--bg2);border:1px solid var(--border);
+  border-radius:6px;padding:6px 10px;font-size:13px;color:var(--text);
+  font-family:'DM Sans',sans-serif;outline:none;}
+.label-bar input:focus,.label-bar select:focus{border-color:var(--gold);}
+.label-bar select option{background:var(--bg2);}
+.apply-btn{padding:6px 14px;background:var(--gold);color:#0b0f1a;
+  border:none;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;}
+.chip{font-size:11px;padding:3px 9px;border-radius:12px;border:1px solid var(--border);
+  cursor:pointer;color:var(--text2);background:var(--bg2);transition:all .15s;}
+.chip:hover{border-color:var(--gold);color:var(--gold);}
+
+/* AI PANEL */
+.ai-panel{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);
+  display:flex;flex-direction:column;overflow:hidden;}
+.ai-head{padding:14px 16px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;}
+.ai-pulse{width:8px;height:8px;border-radius:50%;background:var(--teal);
+  box-shadow:0 0 8px var(--teal);animation:glow 2s infinite;}
+.ai-name{font-size:14px;font-weight:600;}
+.ai-status{font-size:11px;color:var(--text3);}
+.ai-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;max-height:380px;}
+.msg{padding:10px 12px;border-radius:10px;font-size:13px;line-height:1.7;}
+.msg-ai{background:var(--bg2);border:1px solid var(--border);}
+.msg-ai b{color:var(--gold);display:block;font-size:11px;margin-bottom:4px;}
+.msg-u{background:rgba(201,169,110,0.07);border:1px solid rgba(201,169,110,0.2);direction:ltr;text-align:left;}
+.msg-u b{color:var(--gold2);display:block;font-size:11px;margin-bottom:4px;}
+.loading-dots{display:flex;gap:5px;padding:12px 14px;}
+.ld{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:ldot .9s infinite;}
+.ld:nth-child(2){animation-delay:.2s;}.ld:nth-child(3){animation-delay:.4s;}
+@keyframes ldot{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.ai-quick{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px;border-top:1px solid var(--border);}
+.qbtn{font-size:11px;padding:4px 9px;border-radius:12px;border:1px solid var(--border);
+  background:transparent;color:var(--text2);cursor:pointer;transition:all .15s;font-family:'DM Sans',sans-serif;}
+.qbtn:hover{border-color:var(--gold);color:var(--gold);}
+.ai-inp-row{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--border);}
+.ai-inp{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:6px;
+  padding:8px 10px;font-size:13px;color:var(--text);font-family:'DM Sans',sans-serif;
+  resize:none;outline:none;height:38px;}
+.ai-inp:focus{border-color:var(--gold);}
+.send-btn{padding:0 12px;background:var(--gold);color:#0b0f1a;border:none;
+  border-radius:6px;cursor:pointer;font-size:16px;font-weight:700;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:500;
+  display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);
+  padding:40px;width:420px;max-width:90vw;position:relative;
+  box-shadow:0 40px 80px rgba(0,0,0,0.6);}
+.modal-close{position:absolute;top:16px;left:16px;background:transparent;border:none;
+  color:var(--text3);cursor:pointer;font-size:20px;}
+.modal-title{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:6px;}
+.modal-sub{color:var(--text2);font-size:14px;margin-bottom:28px;}
+.modal-tabs{display:flex;gap:4px;background:var(--bg3);border-radius:var(--r2);padding:4px;margin-bottom:24px;}
+.mtab{flex:1;padding:8px;border:none;background:transparent;color:var(--text2);
+  border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:.15s;}
+.mtab.active{background:var(--gold);color:#0b0f1a;}
+.form-group{margin-bottom:16px;}
+.form-label{font-size:13px;color:var(--text2);margin-bottom:6px;display:block;}
+.form-input{width:100%;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);padding:11px 14px;font-size:14px;color:var(--text);
+  font-family:'DM Sans',sans-serif;outline:none;transition:.15s;}
+.form-input:focus{border-color:var(--gold);background:var(--bg4);}
+.form-submit{width:100%;padding:13px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#0b0f1a;border:none;border-radius:var(--r2);cursor:pointer;
+  font-size:15px;font-weight:700;margin-top:6px;font-family:'DM Sans',sans-serif;transition:.2s;}
+.form-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(201,169,110,0.35);}
+.social-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text3);font-size:13px;}
+.social-divider::before,.social-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.social-btns{display:flex;gap:10px;}
+.social-btn{flex:1;padding:10px;background:var(--bg3);border:1px solid var(--border);
+  border-radius:var(--r2);cursor:pointer;color:var(--text2);font-size:13px;
+  font-family:'DM Sans',sans-serif;transition:.15s;display:flex;align-items:center;justify-content:center;gap:6px;}
+.social-btn:hover{border-color:var(--border2);color:var(--text);}
+
+/* PROJECTS MODAL */
+.projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;max-height:360px;overflow-y:auto;}
+.proj-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);
+  padding:14px;cursor:pointer;transition:.2s;}
+.proj-card:hover{border-color:var(--gold);}
+.proj-name{font-size:14px;font-weight:500;margin-bottom:4px;}
+.proj-date{font-size:11px;color:var(--text3);}
+.proj-rooms{font-size:12px;color:var(--text2);margin-top:6px;}
+.new-proj-btn{border:1px dashed var(--border2);background:transparent;border-radius:var(--r2);
+  padding:14px;cursor:pointer;color:var(--gold);font-size:13px;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s;}
+.new-proj-btn:hover{background:rgba(201,169,110,0.06);}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r2);padding:14px 20px;font-size:14px;color:var(--text);
+  box-shadow:var(--shadow);z-index:999;transform:translateY(80px);opacity:0;
+  transition:all .3s;pointer-events:none;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.success{border-color:var(--teal);color:var(--teal);}
+.toast.error{border-color:var(--rose);color:var(--rose);}
+
+/* FOOTER */
+footer{padding:48px 40px 28px;background:var(--bg2);border-top:1px solid var(--border);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.footer-brand .logo-text{font-size:22px;margin-bottom:10px;}
+.footer-desc{font-size:14px;color:var(--text3);line-height:1.8;max-width:260px;}
+.footer-title{font-size:13px;font-weight:600;color:var(--gold);letter-spacing:1px;
+  text-transform:uppercase;margin-bottom:16px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:14px;color:var(--text2);text-decoration:none;transition:.15s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:13px;color:var(--text3);}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .app-layout{grid-template-columns:1fr;}
+  .hero{padding:60px 20px;}nav{padding:0 20px;}
+  .section{padding:60px 20px;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .hero-stats{gap:20px;}
+}
+@media(max-width:600px){
+  .hero-cta{flex-direction:column;}
+  .hero-stats{flex-wrap:wrap;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .6s ease both;}
+.fade-up-2{animation:fadeUp .6s .15s ease both;}
+.fade-up-3{animation:fadeUp .6s .3s ease both;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-mark">م</div>
+    <div class="logo-text">Manzili<span data-i18n="tagline">مصمم المنازل الذكي</span></div>
+  </div>
+  <div class="nav-links">
+    <div class="lang-switcher">
+      <button class="lang-btn active" onclick="setLang('ar')">ع</button>
+      <button class="lang-btn" onclick="setLang('fr')">Fr</button>
+      <button class="lang-btn" onclick="setLang('en')">En</button>
+    </div>
+    <button class="nav-link" onclick="showPage('app')" data-i18n="nav_design">تصميم</button>
+    <button class="nav-link" onclick="openProjects()" data-i18n="nav_projects">مشاريعي</button>
+    <button class="nav-link" onclick="showPage('pricing')" data-i18n="nav_pricing">الأسعار</button>
+    <button class="btn btn-ghost" onclick="openAuth('login')" data-i18n="nav_login">دخول</button>
+    <button class="btn btn-gold" onclick="openAuth('register')" data-i18n="nav_register">سجّل مجاناً</button>
+  </div>
+</nav>
+
+<!-- HERO PAGE -->
+<div id="page-home">
+
+<section class="hero">
+  <div class="hero-bg">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=80" alt=""/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-glow"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge fade-up"><div class="badge-dot"></div><span data-i18n="hero_badge">مدعوم بالذكاء الاصطناعي ✦</span></div>
+    <h1 class="fade-up-2"><span data-i18n="hero_title1">صمّم منزل</span><br/><em data-i18n="hero_title2">أحلامك</em></h1>
+    <p class="fade-up-3" data-i18n="hero_desc">ارسم مخطط منزلك واحصل فوراً على توصيات ذكية للتقسيم والديكور وأفضل استخدام لكل غرفة — مجاناً تماماً.</p>
+    <div class="hero-cta fade-up-3">
+      <button class="btn btn-gold" onclick="showPage('app')" data-i18n="hero_cta1">ابدأ التصميم مجاناً ←</button>
+      <button class="btn btn-ghost" onclick="showPage('pricing')" data-i18n="hero_cta2">عرض الخطط</button>
+    </div>
+    <div class="hero-stats fade-up-3">
+      <div class="hstat"><div class="hstat-n">+٥٠٠٠</div><div class="hstat-l" data-i18n="stat1">مستخدم نشط</div></div>
+      <div class="hstat"><div class="hstat-n">+١٢٠٠٠</div><div class="hstat-l" data-i18n="stat2">مخطط صُمِّم</div></div>
+      <div class="hstat"><div class="hstat-n">٤.٩★</div><div class="hstat-l" data-i18n="stat3">تقييم المستخدمين</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMAGE STRIP -->
+<div class="img-strip" style="position:relative;overflow:hidden;padding:0 0 60px;">
+  <div class="strip-fade-l"></div>
+  <div class="strip-fade-r"></div>
+  <div class="strip-track" id="stripTrack"></div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-label" data-i18n="feat_label">المميزات</div>
+  <div class="section-title" data-i18n="feat_title">كل ما تحتاجه في مكان واحد</div>
+  <div class="section-desc" data-i18n="feat_desc">أداة متكاملة لتصميم المنازل، مدعومة بذكاء اصطناعي يفهم احتياجات العائلة العربية.</div>
+  <div class="features-grid">
+    <div class="feat-card"><div class="feat-icon">✏️</div><div class="feat-title" data-i18n="f1t">رسم سهل وسريع</div><div class="feat-desc" data-i18n="f1d">ارسم مخطط منزلك بالسحب والإفلات — لا خبرة مطلوبة.</div></div>
+    <div class="feat-card"><div class="feat-icon">🤖</div><div class="feat-title" data-i18n="f2t">تحليل ذكي فوري</div><div class="feat-desc" data-i18n="f2d">الذكاء الاصطناعي يحلل مخططك ويعطيك توصيات مخصصة لعائلتك.</div></div>
+    <div class="feat-card"><div class="feat-icon">🎨</div><div class="feat-title" data-i18n="f3t">أفكار ديكور</div><div class="feat-desc" data-i18n="f3d">اقتراحات ألوان وأثاث مناسبة لكل غرفة وكل ميزانية.</div></div>
+    <div class="feat-card"><div class="feat-icon">💾</div><div class="feat-title" data-i18n="f4t">حفظ المشاريع</div><div class="feat-desc" data-i18n="f4d">احفظ مشاريع متعددة وارجع إليها في أي وقت.</div></div>
+    <div class="feat-card"><div class="feat-icon">🌍</div><div class="feat-title" data-i18n="f5t">ثلاث لغات</div><div class="feat-desc" data-i18n="f5d">واجهة كاملة بالعربية والفرنسية والإنجليزية.</div></div>
+    <div class="feat-card"><div class="feat-icon">📤</div><div class="feat-title" data-i18n="f6t">تصدير وشراكة</div><div class="feat-desc" data-i18n="f6d">صدّر مخططك صورة وشاركه مع المقاول أو العائلة.</div></div>
+  </div>
+</section>
+
+</div><!-- end page-home -->
+
+<!-- APP PAGE -->
+<div id="page-app" style="display:none;">
+<div class="app-section">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+    <div>
+      <div class="section-label" data-i18n="app_label">أداة التصميم</div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:26px;" data-i18n="app_title">ارسم منزلك</h2>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-ghost" onclick="saveProject()" data-i18n="save_project">💾 حفظ المشروع</button>
+      <button class="btn btn-ghost" onclick="exportCanvas()" data-i18n="export_img">📤 تصدير</button>
+    </div>
+  </div>
+  <div class="app-layout">
+    <!-- CANVAS PANEL -->
+    <div class="canvas-panel">
+      <div class="toolbar">
+        <button class="t-btn active" id="btnDraw" onclick="setMode('draw')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+          <span data-i18n="tool_draw">رسم غرفة</span>
+        </button>
+        <button class="t-btn" id="btnSel" onclick="setMode('select')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3l14 9-7 1-3 7z"/></svg>
+          <span data-i18n="tool_select">تحديد</span>
+        </button>
+        <button class="t-btn" onclick="deleteSel()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+          <span data-i18n="tool_delete">حذف</span>
+        </button>
+        <div class="t-sep"></div>
+        <button class="t-btn" onclick="clearAll()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          <span data-i18n="tool_clear">مسح</span>
+        </button>
+        <button class="t-btn ai-btn" onclick="analyzeAI()">✦ <span data-i18n="tool_analyze">تحليل ذكي</span></button>
+      </div>
+      <div class="canvas-wrap"><canvas id="mc" width="720" height="480"></canvas></div>
+      <div class="label-bar" id="lblBar">
+        <label data-i18n="room_name">الاسم:</label>
+        <input id="rName" type="text" style="width:130px;" placeholder="غرفة النوم"/>
+        <label data-i18n="room_type">النوع:</label>
+        <select id="rType" onchange="applyType()">
+          <option value="">--</option>
+          <option value="bedroom">🛏 غرفة نوم</option>
+          <option value="living">🛋 صالة</option>
+          <option value="kitchen">🍳 مطبخ</option>
+          <option value="bathroom">🚿 حمام</option>
+          <option value="dining">🍽 طعام</option>
+          <option value="storage">📦 مخزن</option>
+          <option value="garage">🚗 كراج</option>
+          <option value="garden">🌿 حوش</option>
+          <option value="guest">👥 ضيوف</option>
+          <option value="office">💼 مكتب</option>
+          <option value="laundry">👕 غسيل</option>
+        </select>
+        <button class="apply-btn" onclick="applyLbl()" data-i18n="apply">تطبيق</button>
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <!-- AI PANEL -->
+    <div class="ai-panel">
+      <div class="ai-head">
+        <div class="ai-pulse"></div>
+        <div><div class="ai-name" data-i18n="ai_name">المساعد الذكي</div><div class="ai-status" data-i18n="ai_ready">جاهز للمساعدة</div></div>
+      </div>
+      <div class="ai-msgs" id="aiMsgs">
+        <div class="msg msg-ai"><b>✦ Manzili AI</b><span data-i18n="ai_welcome">مرحباً! ارسم غرف منزلك ثم اضغط تحليل ذكي، أو اسألني أي سؤال عن التصميم والديكور 🏠</span></div>
+      </div>
+      <div class="ai-quick">
+        <button class="qbtn" onclick="qAsk('decor')" data-i18n="q_decor">💡 أفكار ديكور</button>
+        <button class="qbtn" onclick="qAsk('layout')" data-i18n="q_layout">🗺 توزيع الغرف</button>
+        <button class="qbtn" onclick="qAsk('colors')" data-i18n="q_colors">🎨 ألوان مناسبة</button>
+        <button class="qbtn" onclick="qAsk('space')" data-i18n="q_space">📐 توفير مساحة</button>
+      </div>
+      <div class="ai-inp-row">
+        <textarea class="ai-inp" id="aiInp" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI();}"></textarea>
+        <button class="send-btn" onclick="sendAI()">↑</button>
+      </div>
+    </div>
+  </div>
+</div>
+</div><!-- end page-app -->
+
+<!-- PRICING PAGE -->
+<div id="page-pricing" style="display:none;">
+<section class="section">
+  <div style="text-align:center;max-width:600px;margin:0 auto;">
+    <div class="section-label" data-i18n="price_label">الأسعار</div>
+    <div class="section-title" data-i18n="price_title">خطة مناسبة لكل احتياج</div>
+    <div class="section-desc" style="margin:0 auto 52px;" data-i18n="price_desc">ابدأ مجاناً واترقِّ عندما تحتاج مميزات أكثر.</div>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <div class="price-name" data-i18n="plan1">مجاني</div>
+      <div class="price-amount">$0 <span data-i18n="per_month">/شهر</span></div>
+      <ul class="price-list">
+        <li data-i18n="p1f1">رسم حتى 3 غرف</li>
+        <li data-i18n="p1f2">تحليل ذكي محدود</li>
+        <li data-i18n="p1f3">حفظ مشروع واحد</li>
+        <li class="no" data-i18n="p1f4">أفكار ديكور متقدمة</li>
+        <li class="no" data-i18n="p1f5">تصدير PDF</li>
+      </ul>
+      <button class="btn btn-ghost" style="width:100%;padding:12px;" onclick="openAuth('register')" data-i18n="start_free">ابدأ مجاناً</button>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge" data-i18n="popular">الأكثر شعبية</div>
+      <div class="price-name" data-i18n="plan2">Pro</div>
+      <div class="price-amount">$9 <span data-i18n="per_month">/شهر</span></div>
+      <ul class="price-list">
+        <li data-i18n="p2f1">غرف غير محدودة</li>
+        <li data-i18n="p2f2">تحليل ذكي كامل</li>
+        <li data-i18n="p2f3">حفظ مشاريع غير محدودة</li>
+        <li data-i18n="p2f4">أفكار ديكور متقدمة</li>
+        <li data-i18n="p2f5">تصدير PDF عالي الجودة</li>
+      </ul>
+      <button class="btn btn-gold" style="width:100%;padding:12px;" onclick="openAuth('register')" data-i18n="start_pro">ابدأ Pro</button>
+    </div>
+    <div class="price-card">
+      <div class="price-name" data-i18n="plan3">أعمال</div>
+      <div class="price-amount">$29 <span data-i18n="per_month">/شهر</span></div>
+      <ul class="price-list">
+        <li data-i18n="p3f1">كل مميزات Pro</li>
+        <li data-i18n="p3f2">واجهة API</li>
+        <li data-i18n="p3f3">تقارير مفصلة</li>
+        <li data-i18n="p3f4">دعم أولوية</li>
+        <li data-i18n="p3f5">شعار مخصص</li>
+      </ul>
+      <button class="btn btn-ghost" style="width:100%;padding:12px;" onclick="openAuth('register')" data-i18n="contact_us">تواصل معنا</button>
+    </div>
+  </div>
+</section>
+</div><!-- end page-pricing -->
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div class="modal-title" data-i18n="auth_title">أهلاً بك</div>
+    <div class="modal-sub" data-i18n="auth_sub">سجّل حساباً مجانياً أو ادخل لحسابك</div>
+    <div class="modal-tabs">
+      <button class="mtab active" id="tabLogin" onclick="switchTab('login')" data-i18n="login">دخول</button>
+      <button class="mtab" id="tabRegister" onclick="switchTab('register')" data-i18n="register">تسجيل</button>
+    </div>
+    <div id="loginForm">
+      <div class="form-group"><label class="form-label" data-i18n="email">البريد الإلكتروني</label><input type="email" class="form-input" placeholder="example@email.com"/></div>
+      <div class="form-group"><label class="form-label" data-i18n="password">كلمة المرور</label><input type="password" class="form-input" placeholder="••••••••"/></div>
+      <button class="form-submit" onclick="doAuth()" data-i18n="login">دخول</button>
+    </div>
+    <div id="registerForm" style="display:none;">
+      <div class="form-group"><label class="form-label" data-i18n="fullname">الاسم الكامل</label><input type="text" class="form-input" placeholder="أحمد محمد"/></div>
+      <div class="form-group"><label class="form-label" data-i18n="email">البريد الإلكتروني</label><input type="email" class="form-input" placeholder="example@email.com"/></div>
+      <div class="form-group"><label class="form-label" data-i18n="password">كلمة المرور</label><input type="password" class="form-input" placeholder="••••••••"/></div>
+      <button class="form-submit" onclick="doAuth()" data-i18n="create_account">إنشاء حساب</button>
+    </div>
+    <div class="social-divider" data-i18n="or_via">أو عبر</div>
+    <div class="social-btns">
+      <button class="social-btn" onclick="doAuth()">🔵 Google</button>
+      <button class="social-btn" onclick="doAuth()">⚫ Apple</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS MODAL -->
+<div class="modal-overlay" id="projModal">
+  <div class="modal" style="width:520px;">
+    <button class="modal-close" onclick="closeModal('projModal')">✕</button>
+    <div class="modal-title" data-i18n="my_projects">مشاريعي</div>
+    <div class="modal-sub" data-i18n="projects_sub">مشاريع محفوظة على هذا الجهاز</div>
+    <button class="new-proj-btn" style="width:100%;margin-bottom:12px;" onclick="newProject()">+ <span data-i18n="new_project">مشروع جديد</span></button>
+    <div class="projects-grid" id="projGrid"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <div class="logo-mark">م</div>
+        <div class="logo-text" style="font-size:20px;">Manzili</div>
+      </div>
+      <div class="footer-desc" data-i18n="footer_desc">مصمم المنازل الذكي للعائلة العربية — بالعربية والفرنسية والإنجليزية.</div>
+    </div>
+    <div><div class="footer-title" data-i18n="ft_product">المنتج</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="showPage('app')" data-i18n="ft_design">أداة التصميم</a></li>
+        <li><a href="#" onclick="showPage('pricing')" data-i18n="ft_pricing">الأسعار</a></li>
+        <li><a href="#" data-i18n="ft_updates">المستجدات</a></li>
+      </ul>
+    </div>
+    <div><div class="footer-title" data-i18n="ft_support">الدعم</div>
+      <ul class="footer-links">
+        <li><a href="#" data-i18n="ft_help">مركز المساعدة</a></li>
+        <li><a href="#" data-i18n="ft_contact">تواصل معنا</a></li>
+        <li><a href="#" data-i18n="ft_privacy">الخصوصية</a></li>
+      </ul>
+    </div>
+    <div><div class="footer-title" data-i18n="ft_lang">اللغة</div>
+      <ul class="footer-links">
+        <li><a href="#" onclick="setLang('ar')">العربية</a></li>
+        <li><a href="#" onclick="setLang('fr')">Français</a></li>
+        <li><a href="#" onclick="setLang('en')">English</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Manzili. <span data-i18n="all_rights">جميع الحقوق محفوظة.</span></div>
+    <div style="font-size:13px;color:var(--text3);" data-i18n="made_with">صُنع بـ ❤️ للعائلة العربية</div>
+  </div>
+</footer>
+
+<script>
+/* ===== TRANSLATIONS ===== */
+const T = {
+  ar:{
+    tagline:'مصمم المنازل الذكي',hero_badge:'مدعوم بالذكاء الاصطناعي ✦',
+    hero_title1:'صمّم منزل',hero_title2:'أحلامك',
+    hero_desc:'ارسم مخطط منزلك واحصل فوراً على توصيات ذكية للتقسيم والديكور.',
+    hero_cta1:'ابدأ التصميم مجاناً ←',hero_cta2:'عرض الخطط',
+    stat1:'مستخدم نشط',stat2:'مخطط صُمِّم',stat3:'تقييم المستخدمين',
+    nav_design:'تصميم',nav_projects:'مشاريعي',nav_pricing:'الأسعار',
+    nav_login:'دخول',nav_register:'سجّل مجاناً',
+    feat_label:'المميزات',feat_title:'كل ما تحتاجه في مكان واحد',feat_desc:'أداة متكاملة لتصميم المنازل مدعومة بذكاء اصطناعي.',
+    f1t:'رسم سهل وسريع',f1d:'ارسم مخططك بالسحب والإفلات.',
+    f2t:'تحليل ذكي فوري',f2d:'توصيات مخصصة لعائلتك.',
+    f3t:'أفكار ديكور',f3d:'اقتراحات ألوان وأثاث.',
+    f4t:'حفظ المشاريع',f4d:'احفظ مشاريع متعددة.',
+    f5t:'ثلاث لغات',f5d:'عربية وفرنسية وإنجليزية.',
+    f6t:'تصدير وشراكة',f6d:'صدّر مخططك وشاركه.',
+    app_label:'أداة التصميم',app_title:'ارسم منزلك',
+    save_project:'💾 حفظ',export_img:'📤 تصدير',
+    tool_draw:'رسم غرفة',tool_select:'تحديد',tool_delete:'حذف',tool_clear:'مسح',tool_analyze:'تحليل ذكي',
+    room_name:'الاسم:',room_type:'النوع:',apply:'تطبيق',
+    ai_name:'المساعد الذكي',ai_ready:'جاهز للمساعدة',
+    ai_welcome:'مرحباً! ارسم غرف منزلك ثم اضغط تحليل ذكي 🏠',
+    q_decor:'💡 أفكار ديكور',q_layout:'🗺 توزيع الغرف',q_colors:'🎨 ألوان',q_space:'📐 توفير مساحة',
+    price_label:'الأسعار',price_title:'خطة مناسبة لكل احتياج',price_desc:'ابدأ مجاناً.',
+    plan1:'مجاني',plan2:'Pro',plan3:'أعمال',per_month:'/شهر',popular:'الأكثر شعبية',
+    p1f1:'حتى 3 غرف',p1f2:'تحليل محدود',p1f3:'مشروع واحد',p1f4:'ديكور متقدم',p1f5:'تصدير PDF',
+    p2f1:'غرف غير محدودة',p2f2:'تحليل كامل',p2f3:'مشاريع غير محدودة',p2f4:'ديكور متقدم',p2f5:'تصدير PDF',
+    p3f1:'كل مميزات Pro',p3f2:'واجهة API',p3f3:'تقارير',p3f4:'دعم أولوية',p3f5:'شعار مخصص',
+    start_free:'ابدأ مجاناً',start_pro:'ابدأ Pro',contact_us:'تواصل معنا',
+    auth_title:'أهلاً بك',auth_sub:'سجّل أو ادخل لحسابك',login:'دخول',register:'تسجيل',
+    email:'البريد الإلكتروني',password:'كلمة المرور',fullname:'الاسم الكامل',create_account:'إنشاء حساب',or_via:'أو عبر',
+    my_projects:'مشاريعي',projects_sub:'مشاريع محفوظة',new_project:'مشروع جديد',
+    footer_desc:'مصمم المنازل الذكي للعائلة العربية.',
+    ft_product:'المنتج',ft_design:'أداة التصميم',ft_pricing:'الأسعار',ft_updates:'المستجدات',
+    ft_support:'الدعم',ft_help:'مركز المساعدة',ft_contact:'تواصل معنا',ft_privacy:'الخصوصية',
+    ft_lang:'اللغة',all_rights:'جميع الحقوق محفوظة.',made_with:'صُنع بـ ❤️ للعائلة العربية',
+    toast_saved:'✓ تم حفظ المشروع',toast_login:'يرجى تسجيل الدخول أولاً',toast_exported:'✓ تم التصدير',toast_welcome:'✓ مرحباً بك!',
+    ai_sys:'أنت مصمم منازل ذكي ومستشار ديكور داخلي. أجب بالعربية بشكل موجز وعملي. استخدم النقاط والعناوين القصيرة. لا تزيد عن 180 كلمة.',
+    q_decor_txt:'أعطني 5 أفكار ديكور عملية للمنازل العربية',
+    q_layout_txt:'ما أفضل مبادئ توزيع الغرف في المنزل؟',
+    q_colors_txt:'اقترح ألوان مناسبة لغرف النوم والمعيشة',
+    q_space_txt:'كيف أستغل المساحات الصغيرة في المنزل؟',
+    analyze_prompt:'حلل مخطط منزل يحتوي على: {rooms}. أعطني: ١) تقييم التوزيع ٢) اقتراحات للتحسين ٣) نصيحة ديكور مهمة.',
+    no_rooms:'ارسم غرف منزلك أولاً ثم اضغط تحليل ذكي!'
+  },
+  fr:{
+    tagline:'Concepteur de Maison Intelligent',hero_badge:'Propulsé par l\'IA ✦',
+    hero_title1:'Concevez la maison',hero_title2:'de vos rêves',
+    hero_desc:'Dessinez le plan de votre maison et obtenez immédiatement des recommandations intelligentes.',
+    hero_cta1:'Commencer gratuitement ←',hero_cta2:'Voir les tarifs',
+    stat1:'utilisateurs actifs',stat2:'plans créés',stat3:'note utilisateurs',
+    nav_design:'Conception',nav_projects:'Mes projets',nav_pricing:'Tarifs',
+    nav_login:'Connexion',nav_register:'S\'inscrire',
+    feat_label:'FONCTIONNALITÉS',feat_title:'Tout ce dont vous avez besoin',feat_desc:'Outil complet de conception de maison alimenté par IA.',
+    f1t:'Dessin facile',f1d:'Dessinez votre plan par glisser-déposer.',
+    f2t:'Analyse IA instantanée',f2d:'Recommandations personnalisées pour votre famille.',
+    f3t:'Idées de décoration',f3d:'Suggestions de couleurs et de meubles.',
+    f4t:'Sauvegarde des projets',f4d:'Sauvegardez plusieurs projets.',
+    f5t:'Trois langues',f5d:'Arabe, Français et Anglais.',
+    f6t:'Export et partage',f6d:'Exportez et partagez votre plan.',
+    app_label:'OUTIL',app_title:'Dessinez votre maison',
+    save_project:'💾 Sauvegarder',export_img:'📤 Exporter',
+    tool_draw:'Dessiner',tool_select:'Sélectionner',tool_delete:'Supprimer',tool_clear:'Effacer',tool_analyze:'Analyse IA',
+    room_name:'Nom:',room_type:'Type:',apply:'Appliquer',
+    ai_name:'Assistant IA',ai_ready:'Prêt à aider',
+    ai_welcome:'Bonjour! Dessinez les pièces de votre maison puis cliquez Analyse IA 🏠',
+    q_decor:'💡 Idées déco',q_layout:'🗺 Disposition',q_colors:'🎨 Couleurs',q_space:'📐 Optimisation',
+    price_label:'TARIFS',price_title:'Un plan pour chaque besoin',price_desc:'Commencez gratuitement.',
+    plan1:'Gratuit',plan2:'Pro',plan3:'Business',per_month:'/mois',popular:'Le plus populaire',
+    p1f1:"Jusqu'à 3 pièces",p1f2:'Analyse limitée',p1f3:'1 projet',p1f4:'Décoration avancée',p1f5:'Export PDF',
+    p2f1:'Pièces illimitées',p2f2:'Analyse complète',p2f3:'Projets illimités',p2f4:'Décoration avancée',p2f5:'Export PDF',
+    p3f1:'Tout Pro',p3f2:'API',p3f3:'Rapports',p3f4:'Support prioritaire',p3f5:'Logo personnalisé',
+    start_free:'Commencer gratuitement',start_pro:'Commencer Pro',contact_us:'Contactez-nous',
+    auth_title:'Bienvenue',auth_sub:'Inscrivez-vous ou connectez-vous',login:'Connexion',register:'Inscription',
+    email:'Email',password:'Mot de passe',fullname:'Nom complet',create_account:'Créer un compte',or_via:'Ou via',
+    my_projects:'Mes projets',projects_sub:'Projets sauvegardés',new_project:'Nouveau projet',
+    footer_desc:'Concepteur de maison intelligent pour la famille arabe.',
+    ft_product:'Produit',ft_design:'Outil de conception',ft_pricing:'Tarifs',ft_updates:'Mises à jour',
+    ft_support:'Support',ft_help:'Centre d\'aide',ft_contact:'Contact',ft_privacy:'Confidentialité',
+    ft_lang:'Langue',all_rights:'Tous droits réservés.',made_with:'Fait avec ❤️',
+    toast_saved:'✓ Projet sauvegardé',toast_login:'Veuillez vous connecter',toast_exported:'✓ Exporté',toast_welcome:'✓ Bienvenue!',
+    ai_sys:'Tu es un designer d\'intérieur intelligent. Réponds en français de manière concise. Utilise des puces. Max 180 mots.',
+    q_decor_txt:'Donne-moi 5 idées de décoration pratiques',
+    q_layout_txt:'Quels sont les meilleurs principes de disposition des pièces?',
+    q_colors_txt:'Suggère des couleurs appropriées pour les chambres',
+    q_space_txt:'Comment optimiser les petits espaces?',
+    analyze_prompt:'Analyse un plan avec: {rooms}. Donne: 1) Évaluation 2) Améliorations 3) Conseil déco.',
+    no_rooms:'Dessinez les pièces d\'abord!'
+  },
+  en:{
+    tagline:'Smart Home Designer',hero_badge:'Powered by AI ✦',
+    hero_title1:'Design your',hero_title2:'Dream Home',
+    hero_desc:'Draw your floor plan and instantly get smart recommendations for layout and décor.',
+    hero_cta1:'Start designing free ←',hero_cta2:'View pricing',
+    stat1:'active users',stat2:'plans created',stat3:'user rating',
+    nav_design:'Design',nav_projects:'My Projects',nav_pricing:'Pricing',
+    nav_login:'Login',nav_register:'Sign up free',
+    feat_label:'FEATURES',feat_title:'Everything you need in one place',feat_desc:'A complete home design tool powered by AI.',
+    f1t:'Easy & fast drawing',f1d:'Draw your floor plan by drag & drop.',
+    f2t:'Instant AI analysis',f2d:'Personalized recommendations for your family.',
+    f3t:'Décor ideas',f3d:'Color and furniture suggestions.',
+    f4t:'Save projects',f4d:'Save and revisit multiple projects.',
+    f5t:'Three languages',f5d:'Arabic, French and English.',
+    f6t:'Export & share',f6d:'Export your plan and share it.',
+    app_label:'DESIGN TOOL',app_title:'Draw your home',
+    save_project:'💾 Save project',export_img:'📤 Export',
+    tool_draw:'Draw room',tool_select:'Select',tool_delete:'Delete',tool_clear:'Clear',tool_analyze:'AI Analysis',
+    room_name:'Name:',room_type:'Type:',apply:'Apply',
+    ai_name:'AI Assistant',ai_ready:'Ready to help',
+    ai_welcome:'Hello! Draw your rooms then click AI Analysis for smart recommendations 🏠',
+    q_decor:'💡 Décor ideas',q_layout:'🗺 Room layout',q_colors:'🎨 Colors',q_space:'📐 Space saving',
+    price_label:'PRICING',price_title:'A plan for every need',price_desc:'Start for free.',
+    plan1:'Free',plan2:'Pro',plan3:'Business',per_month:'/month',popular:'Most popular',
+    p1f1:'Up to 3 rooms',p1f2:'Limited analysis',p1f3:'1 project',p1f4:'Advanced décor',p1f5:'PDF export',
+    p2f1:'Unlimited rooms',p2f2:'Full AI analysis',p2f3:'Unlimited projects',p2f4:'Advanced décor',p2f5:'PDF export',
+    p3f1:'All Pro features',p3f2:'API access',p3f3:'Reports',p3f4:'Priority support',p3f5:'Custom branding',
+    start_free:'Start free',start_pro:'Start Pro',contact_us:'Contact us',
+    auth_title:'Welcome',auth_sub:'Sign up or log into your account',login:'Login',register:'Register',
+    email:'Email',password:'Password',fullname:'Full name',create_account:'Create account',or_via:'Or via',
+    my_projects:'My Projects',projects_sub:'Saved on this device',new_project:'New project',
+    footer_desc:'Smart home designer for the Arab family.',
+    ft_product:'Product',ft_design:'Design tool',ft_pricing:'Pricing',ft_updates:'Updates',
+    ft_support:'Support',ft_help:'Help center',ft_contact:'Contact',ft_privacy:'Privacy',
+    ft_lang:'Language',all_rights:'All rights reserved.',made_with:'Made with ❤️',
+    toast_saved:'✓ Project saved',toast_login:'Please log in first',toast_exported:'✓ Exported',toast_welcome:'✓ Welcome!',
+    ai_sys:'You are a smart interior design assistant. Reply in English concisely. Use bullet points. Max 180 words.',
+    q_decor_txt:'Give me 5 practical home décor ideas',
+    q_layout_txt:'What are the best room layout principles?',
+    q_colors_txt:'Suggest appropriate colors for bedrooms and living rooms',
+    q_space_txt:'How to make the most of small spaces?',
+    analyze_prompt:'Analyze a floor plan with: {rooms}. Provide: 1) Layout evaluation 2) Improvement suggestions 3) One key décor tip.',
+    no_rooms:'Draw your rooms first, then click AI Analysis!'
+  }
+};
+
+let lang = 'ar';
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l==='ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{ if(b.textContent.trim()===(l==='ar'?'ع':l==='fr'?'Fr':'En')) b.classList.add('active'); });
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k = el.getAttribute('data-i18n');
+    if(T[l][k]) el.textContent = T[l][k];
+  });
+}
+
+/* ===== IMAGE STRIP ===== */
+const houseImgs = [
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400&q=70',
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400&q=70',
+  'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=400&q=70',
+  'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=400&q=70',
+  'https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=400&q=70',
+  'https://images.unsplash.com/photo-1616137466211-f939a420be84?w=400&q=70',
+  'https://images.unsplash.com/photo-1556020685-ae41abfc9365?w=400&q=70',
+  'https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?w=400&q=70',
+];
+const track = document.getElementById('stripTrack');
+[...houseImgs,...houseImgs].forEach(src=>{
+  const img = document.createElement('img');
+  img.className='strip-img'; img.src=src; img.alt='';
+  track.appendChild(img);
+});
+
+/* ===== PAGE ROUTING ===== */
+function showPage(p){
+  ['home','app','pricing'].forEach(id=>{
+    const el=document.getElementById('page-'+id);
+    if(el) el.style.display = id===p?'block':'none';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ===== CANVAS ===== */
+const canvas = document.getElementById('mc');
+const ctx = canvas.getContext('2d');
+let rooms=[], mode='draw', drawing=false, startX, startY, curX, curY, selIdx=-1, drag=false, dox, doy;
+
+const TC={bedroom:'#122a42',living:'#122e22',kitchen:'#2e1e0a',bathroom:'#0a2422',dining:'#22081a',storage:'#1a1a1a',garage:'#141414',garden:'#0a240a',guest:'#1e0a2e',office:'#0a1a2e',laundry:'#1a2e0a','':`#131929`};
+const TS={bedroom:'#5b8dee',living:'#4ecdc4',kitchen:'#c9a96e',bathroom:'#3ecfc0',dining:'#c45d85',storage:'#666',garage:'#555',garden:'#4ecf4e',guest:'#9a5dbf',office:'#5d85bf',laundry:'#85bf5d','':`#3a4a6a`};
+const TE={bedroom:'🛏',living:'🛋',kitchen:'🍳',bathroom:'🚿',dining:'🍽',storage:'📦',garage:'🚗',garden:'🌿',guest:'👥',office:'💼',laundry:'👕','':`🏠`};
+const TL={ar:{bedroom:'غرفة نوم',living:'صالة',kitchen:'مطبخ',bathroom:'حمام',dining:'غرفة طعام',storage:'مخزن',garage:'كراج',garden:'حوش',guest:'غرفة ضيوف',office:'مكتب',laundry:'غسيل'},
+  fr:{bedroom:'Chambre',living:'Salon',kitchen:'Cuisine',bathroom:'Salle de bain',dining:'Salle à manger',storage:'Stockage',garage:'Garage',garden:'Cour',guest:'Chambre d\'hôtes',office:'Bureau',laundry:'Buanderie'},
+  en:{bedroom:'Bedroom',living:'Living room',kitchen:'Kitchen',bathroom:'Bathroom',dining:'Dining room',storage:'Storage',garage:'Garage',garden:'Yard',guest:'Guest room',office:'Office',laundry:'Laundry'}};
+
+function gp(e){
+  const r=canvas.getBoundingClientRect();
+  const sx=canvas.width/r.width, sy=canvas.height/r.height;
+  const t=e.touches?.[0]||e;
+  return{x:(t.clientX-r.left)*sx, y:(t.clientY-r.top)*sy};
+}
+function setMode(m){
+  mode=m;
+  document.getElementById('btnDraw').classList.toggle('active',m==='draw');
+  document.getElementById('btnSel').classList.toggle('active',m==='select');
+  canvas.style.cursor=m==='draw'?'crosshair':'default';
+  if(m==='draw'){selIdx=-1;document.getElementById('lblBar').style.display='none';redraw();}
+}
+canvas.addEventListener('mousedown',e=>{
+  const {x,y}=gp(e);
+  if(mode==='draw'){drawing=true;startX=x;startY=y;curX=x;curY=y;}
+  else{
+    let f=-1;
+    for(let i=rooms.length-1;i>=0;i--){const r=rooms[i];if(x>=r.x&&x<=r.x+r.w&&y>=r.y&&y<=r.y+r.h){f=i;break;}}
+    selIdx=f;
+    if(f>=0){drag=true;dox=x-rooms[f].x;doy=y-rooms[f].y;
+      document.getElementById('rName').value=rooms[f].name||'';
+      document.getElementById('rType').value=rooms[f].type||'';
+      document.getElementById('lblBar').style.display='flex';
+    } else document.getElementById('lblBar').style.display='none';
+    redraw();
+  }
+});
+canvas.addEventListener('mousemove',e=>{
+  const {x,y}=gp(e);
+  if(mode==='draw'&&drawing){curX=x;curY=y;redraw();}
+  else if(mode==='select'&&drag&&selIdx>=0){rooms[selIdx].x=Math.max(0,x-dox);rooms[selIdx].y=Math.max(0,y-doy);redraw();}
+});
+canvas.addEventListener('mouseup',e=>{
+  if(mode==='draw'&&drawing){
+    drawing=false;
+    const x=Math.min(startX,curX),y=Math.min(startY,curY),w=Math.abs(curX-startX),h=Math.abs(curY-startY);
+    if(w>24&&h>24){
+      rooms.push({x,y,w,h,name:'',type:'',color:TC[''],stroke:TS['']});
+      selIdx=rooms.length-1;
+      document.getElementById('rName').value='';document.getElementById('rType').value='';
+      document.getElementById('lblBar').style.display='flex';
+      updateChips();redraw();
+    } else redraw();
+  }
+  drag=false;
+});
+canvas.addEventListener('touchstart',e=>{e.preventDefault();canvas.dispatchEvent(new MouseEvent('mousedown',{clientX:e.touches[0].clientX,clientY:e.touches[0].clientY}));},{passive:false});
+canvas.addEventListener('touchmove',e=>{e.preventDefault();canvas.dispatchEvent(new MouseEvent('mousemove',{clientX:e.touches[0].clientX,clientY:e.touches[0].clientY}));},{passive:false});
+canvas.addEventListener('touchend',e=>{canvas.dispatchEvent(new MouseEvent('mouseup',{}));},{passive:false});
+
+function redraw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  rooms.forEach((r,i)=>{
+    ctx.fillStyle=r.color||TC[''];ctx.fillRect(r.x,r.y,r.w,r.h);
+    ctx.strokeStyle=i===selIdx?'#c9a96e':(r.stroke||TS['']);ctx.lineWidth=i===selIdx?2:1;
+    ctx.strokeRect(r.x,r.y,r.w,r.h);
+    const em=TE[r.type]||'';
+    const lbl=(em?em+' ':'')+(r.name||(TL[lang][r.type])||'');
+    ctx.fillStyle='#f0ede6';ctx.font=`${Math.min(14,r.h/3)}px Tajawal,sans-serif`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(lbl,r.x+r.w/2,r.y+r.h/2);
+  });
+  if(drawing&&mode==='draw'){
+    const dx=Math.min(startX,curX),dy=Math.min(startY,curY),dw=Math.abs(curX-startX),dh=Math.abs(curY-startY);
+    ctx.fillStyle='rgba(201,169,110,0.08)';ctx.fillRect(dx,dy,dw,dh);
+    ctx.strokeStyle='#c9a96e';ctx.lineWidth=1.5;ctx.setLineDash([6,3]);
+    ctx.strokeRect(dx,dy,dw,dh);ctx.setLineDash([]);
+  }
+  if(selIdx>=0&&selIdx<rooms.length){
+    const r=rooms[selIdx];ctx.strokeStyle='#c9a96e';ctx.lineWidth=1;ctx.setLineDash([4,3]);
+    ctx.strokeRect(r.x-3,r.y-3,r.w+6,r.h+6);ctx.setLineDash([]);
+  }
+}
+
+function applyType(){
+  const t=document.getElementById('rType').value;
+  if(t) document.getElementById('rName').value=TL[lang][t]||'';
+  if(t&&selIdx>=0){rooms[selIdx].color=TC[t];rooms[selIdx].stroke=TS[t];redraw();}
+}
+function applyLbl(){
+  if(selIdx<0)return;
+  rooms[selIdx].name=document.getElementById('rName').value||rooms[selIdx].name;
+  rooms[selIdx].type=document.getElementById('rType').value;
+  rooms[selIdx].color=TC[rooms[selIdx].type]||TC[''];
+  rooms[selIdx].stroke=TS[rooms[selIdx].type]||TS[''];
+  updateChips();redraw();
+}
+function deleteSel(){if(selIdx<0)return;rooms.splice(selIdx,1);selIdx=-1;document.getElementById('lblBar').style.display='none';updateChips();redraw();}
+function clearAll(){if(confirm(lang==='ar'?'مسح كل الغرف؟':lang==='fr'?'Effacer tout?':'Clear all?')){rooms=[];selIdx=-1;document.getElementById('lblBar').style.display='none';updateChips();redraw();}}
+function updateChips(){
+  document.getElementById('chips').innerHTML=rooms.map((r,i)=>`<span class="chip" onclick="selectRoom(${i})" style="border-color:${r.stroke};color:${r.stroke}">${TE[r.type]||''} ${r.name||'#'+(i+1)}</span>`).join('');
+}
+function selectRoom(i){setMode('select');selIdx=i;document.getElementById('rName').value=rooms[i].name||'';document.getElementById('rType').value=rooms[i].type||'';document.getElementById('lblBar').style.display='flex';redraw();}
+function exportCanvas(){
+  const link=document.createElement('a');link.download='manzili-plan.png';link.href=canvas.toDataURL();link.click();
+  toast(T[lang].toast_exported,'success');
+}
+
+/* ===== AI CHAT ===== */
+function addMsg(text,isUser=false){
+  const m=document.getElementById('aiMsgs');
+  const d=document.createElement('div');
+  d.className='msg '+(isUser?'msg-u':'msg-ai');
+  d.innerHTML=`<b>${isUser?(lang==='ar'?'أنت':lang==='fr'?'Vous':'You'):'✦ Manzili AI'}</b>${text}`;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;return d;
+}
+function addLoad(){
+  const m=document.getElementById('aiMsgs');
+  const d=document.createElement('div');d.className='loading-dots';
+  d.innerHTML='<div class="ld"></div><div class="ld"></div><div class="ld"></div>';
+  m.appendChild(d);m.scrollTop=m.scrollHeight;return d;
+}
+async function callAI(prompt){
+  const ld=addLoad();
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,
+        system:T[lang].ai_sys,
+        messages:[{role:'user',content:prompt}]})
+    });
+    const data=await res.json();ld.remove();
+    const txt=data.content?.[0]?.text||'Error.';
+    addMsg(txt.replace(/\n/g,'<br/>'));
+  }catch{ld.remove();addMsg('Connection error. Please try again.');}
+}
+function analyzeAI(){
+  if(rooms.length===0){addMsg(T[lang].no_rooms);return;}
+  const rList=rooms.map(r=>r.name||(TL[lang][r.type])||'room').join(', ');
+  const prompt=T[lang].analyze_prompt.replace('{rooms}',rList);
+  addMsg(lang==='ar'?'جاري التحليل...':lang==='fr'?'Analyse en cours...':'Analyzing...', true);
+  callAI(prompt);
+}
+function qAsk(k){const q=T[lang]['q_'+k+'_txt'];addMsg(q,true);callAI(q);}
+function sendAI(){
+  const inp=document.getElementById('aiInp');const q=inp.value.trim();
+  if(!q)return;inp.value='';addMsg(q,true);callAI(q);
+}
+
+/* ===== AUTH ===== */
+function openAuth(tab='login'){document.getElementById('authModal').classList.add('open');switchTab(tab);}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function switchTab(t){
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('registerForm').style.display=t==='register'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('active',t==='login');
+  document.getElementById('tabRegister').classList.toggle('active',t==='register');
+}
+function doAuth(){closeModal('authModal');toast(T[lang].toast_welcome,'success');}
+document.getElementById('authModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal('authModal');});
+
+/* ===== PROJECTS ===== */
+let projects = JSON.parse(localStorage.getItem('manzili_projects')||'[]');
+function saveProject(){
+  if(rooms.length===0){toast(T[lang].no_rooms);return;}
+  const name = prompt(lang==='ar'?'اسم المشروع:':lang==='fr'?'Nom du projet:':'Project name:','') || (lang==='ar'?'مشروع جديد':'New project');
+  const proj={id:Date.now(),name,date:new Date().toLocaleDateString(),rooms:[...rooms]};
+  projects.unshift(proj);
+  localStorage.setItem('manzili_projects',JSON.stringify(projects));
+  toast(T[lang].toast_saved,'success');
+}
+function openProjects(){
+  const g=document.getElementById('projGrid');
+  g.innerHTML=projects.length===0
+    ? `<p style="color:var(--text3);font-size:14px;grid-column:1/-1;">${lang==='ar'?'لا يوجد مشاريع محفوظة بعد.':lang==='fr'?"Aucun projet sauvegardé.":'No saved projects yet.'}</p>`
+    : projects.map(p=>`<div class="proj-card" onclick="loadProject(${p.id})"><div class="proj-name">${p.name}</div><div class="proj-date">${p.date}</div><div class="proj-rooms">${p.rooms.length} ${lang==='ar'?'غرف':lang==='fr'?'pièces':'rooms'}</div></div>`).join('');
+  document.getElementById('projModal').classList.add('open');
+}
+function loadProject(id){
+  const p=projects.find(x=>x.id===id);if(!p)return;
+  rooms=[...p.rooms];updateChips();redraw();closeModal('projModal');showPage('app');
+}
+function newProject(){rooms=[];selIdx=-1;updateChips();redraw();closeModal('projModal');showPage('app');}
+document.getElementById('projModal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal('projModal');});
+
+/* ===== TOAST ===== */
+function toast(msg,type=''){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='toast show '+type;
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+/* ===== INIT ===== */
+showPage('home');
+redraw();
+</script>
+</body>
+</html>
